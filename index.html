@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thème Bootstrap Personnalisé - Palette Harmonieuse</title>
+    <meta name="description" content="Visualisez et testez vos 9 couleurs personnalisées avec leurs noms exacts intégrés dans votre thème Bootstrap 5.">
+    <!-- Google Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS compilé avec vos couleurs -->
+    <link rel="stylesheet" href="css/custom.css">
+    
+    <style>
+        :root {
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #0d1b32;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #0d1b32 0%, #1e293b 100%);
+            border-bottom: 4px solid #55c2ae;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(85, 194, 174, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .color-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        
+        .color-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(13, 27, 50, 0.12), 0 8px 12px -5px rgba(13, 27, 50, 0.08);
+        }
+
+        .color-preview {
+            height: 120px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .color-card:hover .color-preview {
+            filter: saturate(1.1);
+        }
+
+        .btn-copy {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            opacity: 0;
+        }
+        
+        .color-card:hover .btn-copy {
+            opacity: 1;
+        }
+
+        .btn-copy:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+            color: #ffffff;
+        }
+        
+        /* Dark text for light previews */
+        .color-preview.light-bg .btn-copy {
+            color: #0d1b32;
+            background: rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.15);
+        }
+        .color-preview.light-bg .btn-copy:hover {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .preview-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .demo-card {
+            border: 1px solid rgba(13, 27, 50, 0.08);
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 27, 50, 0.03);
+        }
+
+        /* Hover animations for standard elements */
+        .btn {
+            border-radius: 10px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1050;
+        }
+
+        .toast-custom {
+            background: #0d1b32;
+            color: #ffffff;
+            border-left: 4px solid #55c2ae;
+            border-radius: 10px;
+            padding: 16px 24px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast-custom.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Hero -->
+    <header class="hero-section text-white py-5 mb-5">
+        <div class="container py-4 text-center">
+            <div class="badge bg-info text-navy mb-3 px-3 py-2 rounded-pill fw-semibold shadow-sm" id="badge-theme-status">Thème Bootstrap 5 Activé</div>
+            <h1 class="display-4 fw-bold mb-3" id="hero-title">Thème Personnalisé "KK"</h1>
+            <p class="lead mx-auto text-platinum-hover" style="max-width: 700px; opacity: 0.9;" id="hero-desc">
+                Vos 9 couleurs personnalisées ont été intégrées avec succès en utilisant vos variables SCSS exactes. Chaque couleur est disponible sous forme de variable, de classe sémantique et d'utilitaire sur-mesure.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mb-5" id="main-content">
+        <!-- Section Palette de Couleurs -->
+        <div class="row mb-5" id="section-palette">
+            <div class="col-12 mb-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h2 class="h3 fw-bold mb-1" id="palette-title">Votre Palette de Couleurs</h2>
+                        <p class="text-muted mb-0">Découvrez vos 9 couleurs et comment les appeler en HTML/SCSS.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid of Colors -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-prussian-blue">
+                    <div class="color-preview d-flex align-items-end p-3" style="background-color: #0d1b32;">
+                        <span class="badge bg-white text-navy preview-badge">Foncé / Dark</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#0d1b32ff', '$prussian-blue')" title="Copier le code HEX" id="btn-copy-prussian-blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Prussian Blue</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$prussian-blue</code></p>
+                        <p class="text-muted font-monospace small mb-3">#0d1b32ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-dark</code> / <code class="text-navy">text-dark</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-prussian-blue</code> / <code class="text-navy">btn-prussian-blue</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-alabaster-grey">
+                    <div class="color-preview light-bg d-flex align-items-end p-3" style="background-color: #dbe3e7;">
+                        <span class="badge bg-dark text-white preview-badge">Clair / Light</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#dbe3e7ff', '$alabaster-grey')" title="Copier le code HEX" id="btn-copy-alabaster-grey">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Alabaster Grey</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$alabaster-grey</code></p>
+                        <p class="text-muted font-monospace small mb-3">#dbe3e7ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-light</code> / <code class="text-navy">text-light</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-alabaster-grey</code> / <code class="text-navy">btn-alabaster-grey</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-ocean-mist">
+                    <div class="color-preview light-bg d-flex align-items-end p-3" style="background-color: #55c2ae;">
+                        <span class="badge bg-dark text-white preview-badge">Information / Info</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#55c2aeff', '$ocean-mist')" title="Copier le code HEX" id="btn-copy-ocean-mist">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Ocean Mist</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$ocean-mist</code></p>
+                        <p class="text-muted font-monospace small mb-3">#55c2aeff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-info</code> / <code class="text-navy">btn-info</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-ocean-mist</code> / <code class="text-navy">text-ocean-mist</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-golden-sand">
+                    <div class="color-preview light-bg d-flex align-items-end p-3" style="background-color: #dbc858;">
+                        <span class="badge bg-dark text-white preview-badge">Alerte / Warning</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#dbc858ff', '$golden-sand')" title="Copier le code HEX" id="btn-copy-golden-sand">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Golden Sand</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$golden-sand</code></p>
+                        <p class="text-muted font-monospace small mb-3">#dbc858ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-warning</code> / <code class="text-navy">btn-warning</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-golden-sand</code> / <code class="text-navy">text-golden-sand</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-brown-red">
+                    <div class="color-preview d-flex align-items-end p-3" style="background-color: #9b3431;">
+                        <span class="badge bg-white text-navy preview-badge">Danger</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#9b3431ff', '$brown-red')" title="Copier le code HEX" id="btn-copy-brown-red">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Brown Red</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$brown-red</code></p>
+                        <p class="text-muted font-monospace small mb-3">#9b3431ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-danger</code> / <code class="text-navy">btn-danger</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-brown-red</code> / <code class="text-navy">text-brown-red</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-jungle-teal">
+                    <div class="color-preview d-flex align-items-end p-3" style="background-color: #228872;">
+                        <span class="badge bg-white text-navy preview-badge">Succès / Success</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#228872ff', '$jungle-teal')" title="Copier le code HEX" id="btn-copy-jungle-teal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Jungle Teal</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$jungle-teal</code></p>
+                        <p class="text-muted font-monospace small mb-3">#228872ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-success</code> / <code class="text-navy">btn-success</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-jungle-teal</code> / <code class="text-navy">text-jungle-teal</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-sandy-brown">
+                    <div class="color-preview light-bg d-flex align-items-end p-3" style="background-color: #fca657;">
+                        <span class="badge bg-dark text-white preview-badge">Custom Accent</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#fca657ff', '$sandy-brown')" title="Copier le code HEX" id="btn-copy-sandy-brown">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Sandy Brown</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$sandy-brown</code></p>
+                        <p class="text-muted font-monospace small mb-3">#fca657ff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : N/A</div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-sandy-brown</code> / <code class="text-navy">btn-sandy-brown</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-baltic-blue">
+                    <div class="color-preview d-flex align-items-end p-3" style="background-color: #26619c;">
+                        <span class="badge bg-white text-navy preview-badge">Principal / Primary</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#26619cff', '$baltic-blue')" title="Copier le code HEX" id="btn-copy-baltic-blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Baltic Blue</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$baltic-blue</code></p>
+                        <p class="text-muted font-monospace small mb-3">#26619cff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-primary</code> / <code class="text-navy">btn-primary</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-baltic-blue</code> / <code class="text-navy">btn-baltic-blue</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card color-card h-100" id="card-cinnamon-wood">
+                    <div class="color-preview d-flex align-items-end p-3" style="background-color: #bf734a;">
+                        <span class="badge bg-white text-navy preview-badge">Secondaire / Secondary</span>
+                        <button class="btn-copy" onclick="copyToClipboard('#bf734aff', '$cinnamon-wood')" title="Copier le code HEX" id="btn-copy-cinnamon-wood">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Cinnamon Wood</h5>
+                        <p class="text-primary font-monospace small mb-2"><code>$cinnamon-wood</code></p>
+                        <p class="text-muted font-monospace small mb-3">#bf734aff</p>
+                        <hr class="my-2 opacity-10">
+                        <div class="small text-secondary mb-1">Bootstrap : <code class="text-navy">bg-secondary</code> / <code class="text-navy">btn-secondary</code></div>
+                        <div class="small text-secondary">Custom : <code class="text-navy">bg-cinnamon-wood</code> / <code class="text-navy">btn-cinnamon-wood</code></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Composants en Action -->
+        <div class="row" id="section-components">
+            <div class="col-12 mb-4">
+                <h3 class="fw-bold mb-1">Aperçu en situation (Composants Bootstrap)</h3>
+                <p class="text-muted">Voici des exemples réels de boutons, cartes, badges et alertes utilisant votre nouveau thème.</p>
+            </div>
+            
+            <!-- Demo Layout Columns -->
+            <div class="col-lg-6 mb-4">
+                <div class="demo-card p-4 h-100" id="demo-buttons-container">
+                    <h4 class="h5 fw-bold mb-4 pb-2 border-bottom">Boutons & Actions Interactives</h4>
+                    
+                    <div class="mb-3">
+                        <h6 class="small text-uppercase text-muted fw-semibold mb-2">Boutons Thème Standard</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-primary" id="btn-primary-demo">Primary</button>
+                            <button class="btn btn-secondary" id="btn-secondary-demo">Secondary</button>
+                            <button class="btn btn-success" id="btn-success-demo">Success</button>
+                            <button class="btn btn-danger" id="btn-danger-demo">Danger</button>
+                            <button class="btn btn-warning" id="btn-warning-demo">Warning</button>
+                            <button class="btn btn-info text-navy" id="btn-info-demo">Info</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="small text-uppercase text-muted fw-semibold mb-2">Boutons Utilitaires Nommés</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-prussian-blue text-white" id="btn-prussian-demo">Prussian Blue</button>
+                            <button class="btn btn-alabaster-grey text-navy" id="btn-alabaster-demo">Alabaster Grey</button>
+                            <button class="btn btn-ocean-mist text-navy" id="btn-ocean-demo">Ocean Mist</button>
+                            <button class="btn btn-golden-sand text-navy" id="btn-golden-demo">Golden Sand</button>
+                            <button class="btn btn-brown-red text-white" id="btn-brown-demo">Brown Red</button>
+                            <button class="btn btn-jungle-teal text-white" id="btn-jungle-demo">Jungle Teal</button>
+                            <button class="btn btn-sandy-brown text-navy" id="btn-sandy-demo">Sandy Brown</button>
+                            <button class="btn btn-baltic-blue text-white" id="btn-baltic-demo">Baltic Blue</button>
+                            <button class="btn btn-cinnamon-wood text-white" id="btn-cinnamon-demo">Cinnamon Wood</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h6 class="small text-uppercase text-muted fw-semibold mb-2">Boutons Contour (Outline)</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-primary" id="btn-out-primary">Outline Primary</button>
+                            <button class="btn btn-outline-secondary" id="btn-out-secondary">Outline Secondary</button>
+                            <button class="btn btn-outline-success" id="btn-out-success">Outline Success</button>
+                            <button class="btn btn-outline-prussian-blue" id="btn-out-prussian">Outline Prussian Blue</button>
+                            <button class="btn btn-outline-cinnamon-wood" id="btn-out-cinnamon">Outline Cinnamon Wood</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="demo-card p-4 h-100" id="demo-alerts-container">
+                    <h4 class="h5 fw-bold mb-4 pb-2 border-bottom">Alertes & Notifications</h4>
+                    
+                    <div class="alert alert-success d-flex align-items-center mb-3" role="alert" id="alert-success-demo">
+                        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                        </svg>
+                        <div>
+                            <strong>Succès !</strong> Alerte styled avec votre couleur <code class="text-success">#228872ff</code>.
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning d-flex align-items-center mb-3" role="alert" id="alert-warning-demo">
+                        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                        <div>
+                            <strong>Attention !</strong> Alerte warning avec votre or doré <code class="text-dark">#dbc858ff</code>.
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger d-flex align-items-center mb-4" role="alert" id="alert-danger-demo">
+                        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                        <div>
+                            <strong>Erreur critique !</strong> Alerte danger avec votre bordeaux <code class="text-danger">#9b3431ff</code>.
+                        </div>
+                    </div>
+
+                    <div>
+                        <h6 class="small text-uppercase text-muted fw-semibold mb-2">Badges de Statuts</h6>
+                        <div class="d-flex flex-wrap gap-2" id="badges-container">
+                            <span class="badge bg-primary" id="badge-primary">Nouveau</span>
+                            <span class="badge bg-secondary" id="badge-secondary">Archivé</span>
+                            <span class="badge bg-success" id="badge-success">Actif</span>
+                            <span class="badge bg-danger" id="badge-danger">Bloqué</span>
+                            <span class="badge bg-warning text-dark" id="badge-warning">En attente</span>
+                            <span class="badge bg-prussian-blue" id="badge-prussian">Privé</span>
+                            <span class="badge bg-ocean-mist text-navy" id="badge-ocean">Premium</span>
+                            <span class="badge bg-sandy-brown text-navy" id="badge-sandy">Exclusif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Exemple de Composant Premium -->
+        <div class="row mt-4" id="section-admin-panel">
+            <div class="col-12">
+                <div class="card demo-card overflow-hidden" id="admin-panel-card">
+                    <div class="row g-0">
+                        <div class="col-md-5 bg-dark text-white p-5 d-flex flex-column justify-content-between" id="admin-panel-left" style="background-color: #0d1b32 !important;">
+                            <div>
+                                <span class="badge bg-info text-navy mb-3" id="badge-admin-label">CONTRÔLEUR DE COMPTE</span>
+                                <h4 class="display-6 fw-bold mb-3" id="admin-title">Administration du Thème</h4>
+                                <p class="lead opacity-75" id="admin-desc">Visualisez comment les fonds sombres se marient avec vos teintes et boutons accentués.</p>
+                            </div>
+                            <div class="mt-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle bg-info" style="width: 12px; height: 12px;" id="status-dot"></div>
+                                    <span class="small font-monospace opacity-75" id="status-text">Statut : Thème Actif</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 p-5 bg-white" id="admin-panel-right">
+                            <h5 class="fw-bold mb-3" id="form-title">Formulaire & Paramètres</h5>
+                            <form onsubmit="event.preventDefault();" id="demo-form">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-sm-6">
+                                        <label for="firstName" class="form-label small fw-semibold text-navy">Prénom</label>
+                                        <input type="text" class="form-control" id="firstName" placeholder="Jean" value="Jean">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="email" class="form-label small fw-semibold text-navy">Adresse e-mail</label>
+                                        <input type="email" class="form-control" id="email" placeholder="jean.dupont@example.com">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="themeSelect" class="form-label small fw-semibold text-navy">Variante Principale</label>
+                                        <select class="form-select" id="themeSelect">
+                                            <option value="baltic-blue">Baltic Blue (#26619cff)</option>
+                                            <option value="cinnamon-wood">Cinnamon Wood (#bf734aff)</option>
+                                            <option value="jungle-teal">Jungle Teal (#228872ff)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button type="button" class="btn btn-light" id="btn-cancel">Annuler</button>
+                                    <button type="button" class="btn btn-primary" id="btn-submit">Sauvegarder les modifications</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container">
+        <div id="copyToast" class="toast-custom">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#55c2ae" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-5.446z"/></svg>
+            <div>
+                Couleur <span id="toast-color-name" class="fw-bold"></span> (<span id="toast-color-hex" class="font-monospace"></span>) copiée dans le presse-papiers !
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        function copyToClipboard(hexValue, colorName) {
+            navigator.clipboard.writeText(hexValue).then(() => {
+                const toast = document.getElementById('copyToast');
+                document.getElementById('toast-color-name').innerText = colorName;
+                document.getElementById('toast-color-hex').innerText = hexValue;
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }).catch(err => {
+                console.error('Erreur de copie : ', err);
+            });
+        }
+    </script>
+</body>
+</html>

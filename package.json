@@ -1,0 +1,21 @@
+{
+  "name": "theme_kk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "sass scss/custom.scss css/custom.css",
+    "watch-css": "sass --watch scss/custom.scss css/custom.css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  },
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}
