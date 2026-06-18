@@ -1,4 +1,4 @@
-# 🎨 Thème Bootstrap Personnalisé - KK
+# 🎨 Thème Bootstrap Personnalisé - Knowledge Keeper
 
 Ce projet contient un thème Bootstrap 5 personnalisé basé sur votre palette harmonieuse de 9 couleurs spécifiques.
 
